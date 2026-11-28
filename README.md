@@ -16,9 +16,11 @@ This server implements a small subset of the HTTP/1.1 Web protocol, essentially 
 
 ## Building and Usage
 To create the database, run the following:
+
 `$ ./make-db.sh`
 
 To populate the database with default values (just for testing), run the following:
+
 `$ ./populate.sh`
 
 Execute the make script to build the web server.
