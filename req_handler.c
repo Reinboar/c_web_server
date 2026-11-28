@@ -13,13 +13,8 @@ ReqHandler* tail = NULL;
 // The default request handler function does not modify the request or response
 // it simply returns true to signal that the request should continue to be processed,
 // if there are any remaining request handlers.
-bool defaultReqHandler(HttpRequest* req, HttpResponse* resp, HashTable* ht) {
-    resp->statusCode = 200;
-    const char* defaultMsg = "<h1>IT WORKS</h1>";
-    resp->body = calloc(1, strlen(defaultMsg));
-    resp->body = strcpy(resp->body, defaultMsg);
-    resp->headers.contentType = "text/html";
-    return true;
+HandlerResult defaultReqHandler(HttpRequest* req, HttpResponse* resp, HashTable* ht) {
+    return REQ_CONTINUE;
 }
 
 bool initReqHandlers() {
@@ -73,9 +68,14 @@ HttpResponse* processRequest(HttpRequest* req) {
     insertElement(ht, "ip", req->ip);
     while (curH != NULL) {
         printf("Request Handler: %s\n", curH->name);
-        if (!curH->func(req, resp, ht)) {
+        HandlerResult res = curH->func(req, resp, ht);
+        if (res == REQ_STOP) {
             printf("Stopping request processing early\n");
             return resp;
+        } else if (res == REQ_RESTART) {
+            printf("Restarting request processing...\n");
+            curH = root;
+            continue;
         }
         curH = curH->next;
     }

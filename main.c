@@ -15,6 +15,8 @@
 // Request Handlers
 #include "static_handler.h"
 #include "template_parser.h"
+#include "access_handler.h"
+#include "route_handler.h"
 
 #define LISTEN_PORT 8080
 #define CLIENT_BUFFER_SIZE 1024*1024*2 // 2MB per client buffer
@@ -62,18 +64,27 @@ int clientSocketProcess(int clientFd, char* ip) {
     printf("Request processed\n");
     char* rawResp = compileHttpResp(resp);
     printf("Response compiled\n");
-    printf("Response: %s\n", rawResp);
-    send(clientFd, rawResp, strlen(rawResp), 0);
+    // printf("Response: %s\n", rawResp);
+    send(clientFd, rawResp, resp->binaryBodySize, 0);
     printf("Response sent\n");
+    close(clientFd);
     destroyHttpReq(req);
     destroyHttpResp(resp);
     free(rawResp);
-    close(clientFd);
+}
+
+HandlerResult homeRedirect(HttpRequest* req, HttpResponse* resp, HashTable* ht) {
+    req->url = copyString("/index.html");
+    return REQ_RESTART;
 }
 
 void setupHandlers() {
+    appendReqHandler(accessHandler());
+    appendReqHandler(routeHandler());
     appendReqHandler(staticFileHandler());
     appendReqHandler(templateHandler());
+
+    addGetRoute("/", homeRedirect);
 }
 
 int main() {
