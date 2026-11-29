@@ -99,7 +99,7 @@ bool decodeCredentials(HttpRequest* req, char** user, char** pass) {
     size_t decodedCredsLen = 0;
     char* decodedCreds = decodeBase64(encodedCreds, encodedCredsLen, &decodedCredsLen); // decode the credentials and store in a new buffer
     if (decodedCreds == NULL)
-        return false; // indicate error if the credentials could not be decoded
+        return false; 
 
     char* passPtr = strchr(decodedCreds, ':');
     passPtr++;

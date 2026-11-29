@@ -4,20 +4,6 @@
 #include "http_prot.h"
 #include "req_handler.h"
 
-/*
-Receive request
-if requested page is restricted:
-    if authentication creds are given:
-        if creds are valid:
-            respond with the contents of the page
-        else:
-            respond with invalid creds status code
-    else:
-        respond with need to authenticate status code to prompt for creds
-else:
-    continue handling the request
-*/
-
 // Takes a base64 string and returns its decoded output.
 uint8_t* decodeBase64(const char* in, size_t inLen, size_t* outLen);
 
