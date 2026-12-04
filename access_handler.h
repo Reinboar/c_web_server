@@ -1,10 +1,13 @@
 #ifndef ACCESS_HANDLER_H
 #define ACCESS_HANDLER_H
 
+#include <stdint.h>
+
 #include "http_prot.h"
 #include "req_handler.h"
 
 // Takes a base64 string and returns its decoded output.
+// Note: the returned output is an array of raw bytes and cannot be printed as is even if the encoded data is a string.
 uint8_t* decodeBase64(const char* in, size_t inLen, size_t* outLen);
 
 // Checks if a page with the given URL has access controls on it.

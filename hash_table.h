@@ -16,7 +16,11 @@ typedef struct HashTable {
     HashTableLink** buckets; // array of HashTableLink pointers
 } HashTable;
 
+// Creates and returns a newly allocated HashTable structure with a number of buckets equal to numBuckets.
 HashTable* createHashTable(size_t numBuckets);
+
+// Frees the given HashTable's internal links and then the HashTable struct itself.
+// Note: this will not free any key or value strings, these are assumed to either be const or managed by the user.
 void destroyHashTable(HashTable* ht);
 void printHashTable(HashTable* ht);
 

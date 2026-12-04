@@ -40,6 +40,8 @@ ReqHandler* newReqHandler(char*, ReqHandlerFun);
 // Note: this must be called before ReqHandlers can be added to the list
 bool initReqHandlers();
 
+// Processes the given HTTP request by passing it along to each request handler in the chain.
+// Returns the final HTTP response to be sent to the client.
 HttpResponse* processRequest(HttpRequest* req);
 
 #endif
