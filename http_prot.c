@@ -50,10 +50,10 @@ char* compileHttpResp(HttpResponse* resp) {
 
     // Write HTTP response as a raw string, only include WWW-Authenticate header if it is provided
     if (resp->headers.wwwAuthenticate == NULL) {
-        actualHeaderSize = snprintf(rawResp, RAW_RESPONSE_MAX_SIZE, "HTTP/1.1 %d %s\r\nContent-Type: %s\r\nContent-Length: %d\r\nConnection: close\r\n\r\n",\
+        actualHeaderSize = snprintf(rawResp, RAW_RESPONSE_MAX_SIZE, "HTTP/1.1 %d %s\r\nContent-Type: %s\r\nContent-Length: %ld\r\nConnection: close\r\n\r\n",\
             resp->statusCode, statusCodeToMsg(resp->statusCode), resp->headers.contentType, bodySize);
     } else {
-        actualHeaderSize = snprintf(rawResp, RAW_RESPONSE_MAX_SIZE, "HTTP/1.1 %d %s\r\nContent-Type: %s\r\nContent-Length: %d\r\nConnection: close\r\nWWW-Authenticate: %s\r\n\r\n",\
+        actualHeaderSize = snprintf(rawResp, RAW_RESPONSE_MAX_SIZE, "HTTP/1.1 %d %s\r\nContent-Type: %s\r\nContent-Length: %ld\r\nConnection: close\r\nWWW-Authenticate: %s\r\n\r\n",\
             resp->statusCode, statusCodeToMsg(resp->statusCode), resp->headers.contentType, bodySize, resp->headers.wwwAuthenticate);
     }
     memcpy(&rawResp[actualHeaderSize], resp->body, bodySize);

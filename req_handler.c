@@ -23,6 +23,7 @@ bool initReqHandlers() {
     root->next = NULL;
     root->name = "default";
     tail = root;
+    return true;
 }
 
 ReqHandler* newReqHandler(char* name, ReqHandlerFun func) {
