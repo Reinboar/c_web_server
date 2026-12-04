@@ -19,8 +19,6 @@ bool readFileContent(char* filename, size_t size, char* buffer);
 // Get the size of the file named by filename
 int getFileSize(char* filename);
 
-bool staticFileHandlerFunc(HttpRequest* req, HttpResponse* resp, HashTable* ht);
-
 ReqHandler* staticFileHandler();
 
 #endif
