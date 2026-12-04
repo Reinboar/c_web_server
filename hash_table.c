@@ -79,8 +79,6 @@ HashTableLink* getLink(HashTable* ht, const char* key) {
     return NULL;
 }
 
-// Retrieves the value from the given hash table that is associated with the given key.
-// Returns the associated value on success, returns NULL if the key does not exist.
 void* getElement(HashTable* ht, const char* key) {
     if (!ht)
         return NULL;
@@ -108,8 +106,6 @@ bool insertElement(HashTable* ht, const char* key, void* value) {
     return true;
 }
 
-// Replaces the value of the given key with a new value
-// Returns the old value at the given key, NULL if the element does not exist
 void* replaceElement(HashTable* ht, const char* key, void* value) {
     if (!ht)
         return NULL;
@@ -124,8 +120,6 @@ void* replaceElement(HashTable* ht, const char* key, void* value) {
     }
 }
 
-// Deletes the element in the hash table at the given key
-// Returns the old value of the given key, returns NULL if the element does not exist
 void* deleteElement(HashTable* ht, const char* key) {
     if (!ht)
         return NULL;
