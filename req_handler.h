@@ -15,6 +15,7 @@ typedef enum HandlerResult {
 // function signature for the request handlers
 typedef HandlerResult (*ReqHandlerFun)(HttpRequest*, HttpResponse*, HashTable*);
 
+// Node structure for request handler chain
 typedef struct ReqHandler {
     ReqHandlerFun func;
     struct ReqHandler* next;

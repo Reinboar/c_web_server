@@ -79,7 +79,8 @@ HashTableLink* getLink(HashTable* ht, const char* key) {
     return NULL;
 }
 
-// Returns NULL if an element with the given key does not exist
+// Retrieves the value from the given hash table that is associated with the given key.
+// Returns the associated value on success, returns NULL if the key does not exist.
 void* getElement(HashTable* ht, const char* key) {
     if (!ht)
         return NULL;
@@ -89,9 +90,6 @@ void* getElement(HashTable* ht, const char* key) {
     return NULL;
 }
 
-// Inserts a new element into a hash table with the given key and value
-// Returns false if NULL is given as the hash table or if an element with
-//   given key already exists. Returns true otherwise
 bool insertElement(HashTable* ht, const char* key, void* value) {
     if (!ht)
         return false;

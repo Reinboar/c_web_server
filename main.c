@@ -1,11 +1,9 @@
 #include <sys/socket.h>
 #include <arpa/inet.h>
 #include <netinet/in.h>
-#include <signal.h>
 #include <sys/types.h>
 #include <unistd.h>
 #include <stdlib.h>
-#include <string.h>
 #include <stdio.h>
 
 #include "http_prot.h"
@@ -21,9 +19,7 @@
 #define LISTEN_PORT 8080
 #define CLIENT_BUFFER_SIZE 1024*1024*2 // 2MB per client buffer
 
-void signalHandler(int signal) {
-}
-
+// Creates a descriptor for use as the server's listening socket
 int createListenSocket() {
     struct sockaddr_in sa;
     sa.sin_family = AF_INET;
@@ -42,16 +38,19 @@ int createListenSocket() {
     return serverFd;
 }
 
+// Blocks execution until a client has connected to the server's listening port
+// Returns the descriptor for the socket that the client is connected to
 int acceptClientConnection(int serverFd, struct sockaddr_in* ca) {
     unsigned int address_size;
     return accept(serverFd,(void*)ca, &address_size);
 }
 
+// Initiates parsing the HTTP input from the client and building and sending a response
+// Returns 0 on success, any other value for failure.
 int clientSocketProcess(int clientFd, char* ip) {
-    char* buffer = malloc(CLIENT_BUFFER_SIZE); // input buffer
+    char* buffer = calloc(1, CLIENT_BUFFER_SIZE); // input buffer
     int inSize; // size of the received message
 
-    bzero(buffer, CLIENT_BUFFER_SIZE);
     int actualSize = recv(clientFd, buffer, CLIENT_BUFFER_SIZE-1, 0); 
     if (actualSize >= CLIENT_BUFFER_SIZE) {
         printf("Request was longer than the permitted size of %dMB.\n", CLIENT_BUFFER_SIZE/(1024*1024));
@@ -71,13 +70,18 @@ int clientSocketProcess(int clientFd, char* ip) {
     destroyHttpReq(req);
     destroyHttpResp(resp);
     free(rawResp);
+    return 0;
 }
 
+// Redirects requests for "/" to "/index.html"
 HandlerResult homeRedirect(HttpRequest* req, HttpResponse* resp, HashTable* ht) {
     req->url = copyString("/index.html");
     return REQ_RESTART;
 }
 
+
+// Allocates and initializes the request handlers for this server
+// Routes for the route request handler are also initialized
 void setupHandlers() {
     appendReqHandler(accessHandler());
     appendReqHandler(routeHandler());
@@ -103,14 +107,12 @@ int main() {
 
     printf("Listening...\n");
 
-    signal(SIGUSR1, signalHandler);
-
     while(1) {
         // Accept an incoming connection
         struct sockaddr_in ca;
         int clientFd = acceptClientConnection(serverFd, &ca);
 
-        // If error occurred while creating client socket error out
+        // If error occurred while creating client socket, error out of the program
         if (clientFd < 0) {
             printf("Could not create client socket.\n");
             exit(-1);
@@ -120,7 +122,10 @@ int main() {
         printf("<- %s:%d\n", inet_ntoa(ca.sin_addr), ntohs(ca.sin_port));
 
         // Fork a process to handle data from the client connection
-        if (child_pid = fork() == 0) {
+        child_pid = fork();
+
+        // Process client socket if this is the child process, continue to listen for connections otherwise
+        if (child_pid == 0) {
             clientSocketProcess(clientFd, copyString(inet_ntoa(ca.sin_addr)));
             return 0;
         }
