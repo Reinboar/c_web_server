@@ -165,6 +165,7 @@ int getBody(HttpRequest* req, char** buffer) {
 }
 
 HttpRequest* readHttpReq(char** buffer) {
+    char* oldBuffer = *buffer;
     HttpRequest* req = newHttpReq();
     getMethod(req, buffer);
     printf("Method: %s\n", req->method);
@@ -177,5 +178,6 @@ HttpRequest* readHttpReq(char** buffer) {
     getBody(req, buffer);
     printf("Body: %s\n", req->body);
     printf("\n");
+    free(oldBuffer);
     return req;
 }
